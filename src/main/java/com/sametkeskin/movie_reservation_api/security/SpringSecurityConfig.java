@@ -12,6 +12,10 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import com.sametkeskin.movie_reservation_api.filter.JwtAuthFilter;
+import com.sametkeskin.movie_reservation_api.service.CustomUserDetailsService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,22 +25,18 @@ import lombok.RequiredArgsConstructor;
 public class SpringSecurityConfig {
 
     private final CustomUserDetailsService userDetailsService;
+    private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
     public SecurityFilterChain web(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll() // Allow public access to auth endpoints
-                        .anyRequest().authenticated() // All other requests require authentication
-                )
-                // .authorizeHttpRequests(auth -> auth.requestMatchers("/**").permitAll()
-                // // .requestMatchers("/api/users/**").hasAnyRole("USER", "ADMIN")
-                // // .anyRequest().authenticated()
-                // )
+                        .requestMatchers("/auth/**").permitAll()
+                        .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authenticationProvider(authenticationProvider());
-        // .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                .authenticationProvider(authenticationProvider())
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

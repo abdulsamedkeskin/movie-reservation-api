@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.sametkeskin.movie_reservation_api.model.User;
 
 public interface UserRepository extends JpaRepository<User, UUID> {
+    Optional<User> findById(UUID id);
+
     Optional<User> findByUserName(String userName);
 
     boolean existsByUserName(String userName);

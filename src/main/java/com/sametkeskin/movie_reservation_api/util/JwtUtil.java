@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import com.sametkeskin.movie_reservation_api.model.User;
+
 import javax.crypto.SecretKey;
 import java.security.Key;
 import java.util.Date;
@@ -24,18 +26,18 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private long expirationTime;
 
-    public String generateToken(String userEmail) {
+    public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
-        return createToken(claims, userEmail);
+        return createToken(claims, user);
     }
 
-    private String createToken(Map<String, Object> claims, String userEmail) {
+    private String createToken(Map<String, Object> claims, User user) {
         return Jwts.builder()
-                .claims(claims).subject(userEmail).issuedAt(new Date())
+                .claims(claims).subject(user.getUserId().toString()).issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expirationTime)).signWith(getSignKey()).compact();
     }
 
-    public String extractUsername(String token) {
+    public String extractSubject(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
@@ -63,7 +65,7 @@ public class JwtUtil {
     }
 
     public Boolean validateToken(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
+        final String username = extractSubject(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 

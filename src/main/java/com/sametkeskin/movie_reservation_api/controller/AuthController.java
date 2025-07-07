@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sametkeskin.movie_reservation_api.dto.AuthRequest;
 import com.sametkeskin.movie_reservation_api.dto.AuthResponse;
-import com.sametkeskin.movie_reservation_api.model.User;
 import com.sametkeskin.movie_reservation_api.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
@@ -23,8 +22,8 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@RequestBody User user) {
-        AuthResponse authResponse = authService.createUser(user.getUserName(), user.getUserPassword());
+    public ResponseEntity<AuthResponse> register(@RequestBody AuthRequest user) {
+        AuthResponse authResponse = authService.createUser(user.getUsername(), user.getPassword());
         return ResponseEntity.status(HttpStatus.CREATED).body(authResponse);
     }
 

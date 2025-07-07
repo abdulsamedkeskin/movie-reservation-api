@@ -9,6 +9,7 @@ import com.sametkeskin.movie_reservation_api.dto.AuthResponse;
 import com.sametkeskin.movie_reservation_api.exception.AlreadyExistsException;
 import com.sametkeskin.movie_reservation_api.exception.NotFoundException;
 import com.sametkeskin.movie_reservation_api.model.User;
+import com.sametkeskin.movie_reservation_api.model.UserRole;
 import com.sametkeskin.movie_reservation_api.repository.UserRepository;
 import com.sametkeskin.movie_reservation_api.util.JwtUtil;
 
@@ -27,26 +28,25 @@ public class AuthService {
             throw new AlreadyExistsException("User already exists");
         }
         User user = new User();
+        if (userName.equals("admin")) {
+            user.setUserRole(UserRole.ADMIN);
+        } else {
+            user.setUserRole(UserRole.USER);
+        }
         user.setUserName(userName);
         user.setUserPassword(passwordEncoder.encode(userPassword));
         userRepository.save(user);
-        String jwtToken = jwtUtil.generateToken(userName);
-        AuthResponse authResponse = new AuthResponse();
-        authResponse.setToken(jwtToken);
-        authResponse.setExpiresAt(jwtUtil.extractExpiration(jwtToken));
-        return authResponse;
+        String jwtToken = jwtUtil.generateToken(user);
+        return new AuthResponse(jwtToken, jwtUtil.extractExpiration(jwtToken));
     }
 
-    public AuthResponse loginUser(String userEmail, String userPassword) {
-        User user = userRepository.findByUserName((userEmail)).orElse(null);
+    public AuthResponse loginUser(String userName, String userPassword) {
+        User user = userRepository.findByUserName((userName)).orElse(null);
         if (user == null || !passwordEncoder.matches(userPassword, user.getUserPassword())) {
             throw new NotFoundException("Invalid email or password");
         }
-        String jwtToken = jwtUtil.generateToken(userEmail);
-        AuthResponse authResponse = new AuthResponse();
-        authResponse.setToken(jwtToken);
-        authResponse.setExpiresAt(jwtUtil.extractExpiration(jwtToken));
-        return authResponse;
+        String jwtToken = jwtUtil.generateToken(user);
+        return new AuthResponse(jwtToken, jwtUtil.extractExpiration(jwtToken));
     }
 
 }
