@@ -20,10 +20,10 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class MovieImages {
+public class MovieImage {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "id", updatable = false, nullable = false)
+    @Column(name = "movie_image_id", updatable = false, nullable = false)
     private UUID imageId;
 
     @Column(name = "image_path", nullable = false, length = 500)
