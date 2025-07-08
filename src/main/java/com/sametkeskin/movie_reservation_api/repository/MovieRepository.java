@@ -8,6 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.sametkeskin.movie_reservation_api.model.Movie;
 
 public interface MovieRepository extends JpaRepository<Movie, UUID> {
-    Optional<Movie> findById(UUID id);
+    Optional<Movie> findByMovieId(UUID movieId);
 
 }
