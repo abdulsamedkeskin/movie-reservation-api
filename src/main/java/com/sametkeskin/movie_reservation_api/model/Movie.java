@@ -26,7 +26,7 @@ import lombok.NoArgsConstructor;
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "id", updatable = false, nullable = false)
+    @Column(name = "movie_id", updatable = false, nullable = false)
     private UUID movieId;
 
     @Column(name = "movie_name", nullable = false, length = 50)
@@ -42,6 +42,6 @@ public class Movie {
     private Date movieReleaseDate;
 
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<MovieImages> movieImages = new ArrayList<>();
+    private List<MovieImage> movieImages = new ArrayList<>();
 
 }

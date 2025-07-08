@@ -20,7 +20,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public CustomUserDetails loadUserByUsername(String userId) throws NotFoundException {
-        User userDetail = userRepository.findById(UUID.fromString(userId))
+        User userDetail = userRepository.findByUserId(UUID.fromString(userId))
                 .orElseThrow(() -> new NotFoundException("User not found"));
         return new CustomUserDetails(userDetail);
     }

@@ -10,7 +10,7 @@ import com.sametkeskin.movie_reservation_api.dto.movie.MovieDto;
 import com.sametkeskin.movie_reservation_api.dto.movie.MovieRequest;
 import com.sametkeskin.movie_reservation_api.exception.NotFoundException;
 import com.sametkeskin.movie_reservation_api.model.Movie;
-import com.sametkeskin.movie_reservation_api.model.MovieImages;
+import com.sametkeskin.movie_reservation_api.model.MovieImage;
 import com.sametkeskin.movie_reservation_api.repository.MovieRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -35,7 +35,7 @@ public class MovieService {
     public MovieDto createMovie(MovieRequest movieRequest) {
         Movie movie = modelMapper.map(movieRequest, Movie.class);
         if (movieRequest.getMovieImages() != null) {
-            for (MovieImages image : movie.getMovieImages()) {
+            for (MovieImage image : movie.getMovieImages()) {
                 image.setMovie(movie);
             }
         }
@@ -43,14 +43,14 @@ public class MovieService {
         return modelMapper.map(savedMovie, MovieDto.class);
     }
 
-    public MovieDto getMovieById(UUID id) {
-        Movie movie = movieRepository.findById(id)
+    public MovieDto getMovieById(UUID movieId) {
+        Movie movie = movieRepository.findByMovieId(movieId)
                 .orElseThrow(() -> new NotFoundException("Movie not found"));
         return modelMapper.map(movie, MovieDto.class);
     }
 
     public MovieDto updateMovie(UUID movieId, MovieRequest movieRequest) {
-        Movie existingMovie = movieRepository.findById(movieId)
+        Movie existingMovie = movieRepository.findByMovieId(movieId)
                 .orElseThrow(() -> new NotFoundException("Movie not found"));
         modelMapper.map(movieRequest, existingMovie);
         Movie updatedMovie = movieRepository.save(existingMovie);
@@ -58,7 +58,7 @@ public class MovieService {
     }
 
     public void deleteMovie(UUID movieId) {
-        Movie movie = movieRepository.findById(movieId)
+        Movie movie = movieRepository.findByMovieId(movieId)
                 .orElseThrow(() -> new NotFoundException("Movie not found"));
         movieRepository.delete(movie);
     }
