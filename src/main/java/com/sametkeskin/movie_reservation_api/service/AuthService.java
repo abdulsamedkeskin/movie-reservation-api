@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.sametkeskin.movie_reservation_api.dto.AuthResponse;
+import com.sametkeskin.movie_reservation_api.dto.auth.AuthResponse;
 import com.sametkeskin.movie_reservation_api.exception.AlreadyExistsException;
 import com.sametkeskin.movie_reservation_api.exception.NotFoundException;
 import com.sametkeskin.movie_reservation_api.model.User;

@@ -1,4 +1,4 @@
-package com.sametkeskin.movie_reservation_api.dto;
+package com.sametkeskin.movie_reservation_api.dto.auth;
 
 import lombok.Data;
 

@@ -3,8 +3,8 @@ package com.sametkeskin.movie_reservation_api.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sametkeskin.movie_reservation_api.dto.AuthRequest;
-import com.sametkeskin.movie_reservation_api.dto.AuthResponse;
+import com.sametkeskin.movie_reservation_api.dto.auth.AuthRequest;
+import com.sametkeskin.movie_reservation_api.dto.auth.AuthResponse;
 import com.sametkeskin.movie_reservation_api.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
