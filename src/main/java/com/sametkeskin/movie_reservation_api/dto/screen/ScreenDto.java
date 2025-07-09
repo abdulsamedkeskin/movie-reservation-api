@@ -11,7 +11,7 @@ import lombok.Data;
 public class ScreenDto {
     private UUID screenId;
     private String screenName;
-    private List<ScreenRow> screenRows;
     private Integer screenCapacity;
     private List<SeatDto> seats;
+    private List<ScreenMovieScheduleDto> movieSchedules;
 }

@@ -26,4 +26,34 @@ public class GlobalExceptionHandler {
         return exception;
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public IllegalArgumentException handleIllegalArgumentException(IllegalArgumentException exception) {
+        return exception;
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ConflictException handleConflictException(ConflictException exception) {
+        return exception;
+    }
+
+    @ExceptionHandler(NotNullException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public NotNullException handleNotNullException(NotNullException exception) {
+        return exception;
+    }
+
+    @ExceptionHandler(LogicException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public LogicException handleLogicException(LogicException exception) {
+        return exception;
+    }
+
+    @ExceptionHandler(NotAvailableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public NotAvailableException handleNotAvailableException(NotAvailableException exception) {
+        return exception;
+    }
+
 }
