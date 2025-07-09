@@ -63,10 +63,11 @@ public class ScreenService {
         Screen screen = modelMapper.map(screenRequest, Screen.class);
         screen.setTheater(theater);
         Screen savedScreen = screenRepository.save(screen);
-        for (int i = 0; i < screenRequest.getScreenRowCount(); i++) {
+        for (int i = 0; i < screenRequest.getScreenRows().size(); i++) {
             char rowChar = (char) ('A' + i);
-            for (int j = 1; j <= screenRequest.getScreenColumnCount(); j++) {
-                seatService.createSeat(theaterId, screen.getScreenId(),
+            int seatCount = screenRequest.getScreenRows().get(i).getSeatCount();
+            for (int j = 1; j <= seatCount; j++) {
+                seatService.createSeat(theaterId, savedScreen.getScreenId(),
                         new SeatRequest(rowChar, j, true));
             }
         }

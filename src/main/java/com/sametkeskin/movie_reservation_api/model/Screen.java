@@ -35,13 +35,7 @@ public class Screen {
     @Column(name = "screen_name", nullable = false, length = 100)
     private String screenName;
 
-    @Column(name = "screen_row_count", nullable = false)
-    private Integer screenRowCount;
-
-    @Column(name = "screen_column_count", nullable = false)
-    private Integer screenColumnCount;
-
-    @Formula("screen_row_count * screen_column_count")
+    @Formula("(SELECT COUNT(s.seat_id) FROM seats s WHERE s.screen_id = screen_id)")
     private Integer screenCapacity;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -50,4 +44,5 @@ public class Screen {
 
     @OneToMany(mappedBy = "screen", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Seat> seats = new ArrayList<>();
+
 }
