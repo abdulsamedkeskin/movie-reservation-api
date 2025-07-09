@@ -1,7 +1,7 @@
 package com.sametkeskin.movie_reservation_api.model;
 
 import java.sql.Date;
-import java.sql.Time;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -36,7 +36,7 @@ public class Movie {
     private String movieDescription;
 
     @Column(name = "movie_duration", nullable = false)
-    private Time movieDuration;
+    private Duration movieDuration;
 
     @Column(name = "movie_release_date", nullable = false)
     private Date movieReleaseDate;
