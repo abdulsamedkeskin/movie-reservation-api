@@ -14,11 +14,9 @@ import com.sametkeskin.movie_reservation_api.model.Theater;
 import com.sametkeskin.movie_reservation_api.repository.TheaterRepository;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
 
 @Service
 @RequiredArgsConstructor
-@Log4j2
 public class TheaterService {
 
     private final ModelMapper modelMapper;

@@ -19,11 +19,9 @@ import com.sametkeskin.movie_reservation_api.model.Screen;
 import com.sametkeskin.movie_reservation_api.repository.MovieScheduleRepository;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
 
 @Service
 @RequiredArgsConstructor
-@Log4j2
 public class MovieScheduleService {
     private final ModelMapper modelMapper;
     private final MovieScheduleRepository movieScheduleRepository;

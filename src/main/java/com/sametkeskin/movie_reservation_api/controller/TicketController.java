@@ -8,7 +8,6 @@ import com.sametkeskin.movie_reservation_api.dto.ticket.TicketRequest;
 import com.sametkeskin.movie_reservation_api.service.TicketService;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
 
 import java.util.List;
 import java.util.UUID;
@@ -25,7 +24,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @RequestMapping("/theaters/{theaterId}/screens/{screenId}/movie-schedules/{movieScheduleId}/tickets")
 @RequiredArgsConstructor
-@Log4j2
 public class TicketController {
     private final TicketService ticketService;
 
