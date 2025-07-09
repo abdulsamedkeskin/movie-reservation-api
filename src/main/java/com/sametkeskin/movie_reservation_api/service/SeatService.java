@@ -44,6 +44,11 @@ public class SeatService {
         return modelMapper.map(seat, SeatDto.class);
     }
 
+    public Seat getSeatByIdEntity(UUID seatId) {
+        return seatRepository.findBySeatId(seatId)
+                .orElseThrow(() -> new NotFoundException("Seat not found"));
+    }
+
     public SeatDto createSeat(UUID theaterId, UUID screenId, SeatRequest seatRequest) {
         Screen screen = screenRepository.findByScreenId(screenId)
                 .orElseThrow(() -> new NotFoundException("Screen not found"));
@@ -67,6 +72,13 @@ public class SeatService {
         modelMapper.map(seatRequest, existingSeat);
         Seat updatedSeat = seatRepository.save(existingSeat);
         return modelMapper.map(updatedSeat, SeatDto.class);
+    }
+
+    public void updateSeatStatus(UUID seatId, boolean isAvailable) {
+        Seat seat = seatRepository.findBySeatId(seatId)
+                .orElseThrow(() -> new NotFoundException("Seat not found"));
+        seat.setSeatIsAvailable(isAvailable);
+        seatRepository.save(seat);
     }
 
     public void deleteSeat(UUID seatId) {

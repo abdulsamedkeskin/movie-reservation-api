@@ -46,12 +46,9 @@ public class ScreenService {
         return modelMapper.map(screen, ScreenDto.class);
     }
 
-    public Screen getScreenByIdEntity(UUID theaterId, UUID screenId) {
+    public Screen getScreenByIdEntity(UUID screenId) {
         Screen screen = screenRepository.findByScreenId(screenId)
                 .orElseThrow(() -> new NotFoundException("Screen not found"));
-        if (screen.getTheater().getTheaterId().equals(theaterId) == false) {
-            throw new NotFoundException("Screen not found in the specified theater");
-        }
         return screen;
     }
 

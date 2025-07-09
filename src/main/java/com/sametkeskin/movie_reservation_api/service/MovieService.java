@@ -32,6 +32,17 @@ public class MovieService {
                 .toList();
     }
 
+    public MovieDto getMovieById(UUID movieId) {
+        Movie movie = movieRepository.findByMovieId(movieId)
+                .orElseThrow(() -> new NotFoundException("Movie not found"));
+        return modelMapper.map(movie, MovieDto.class);
+    }
+
+    public Movie getMovieByIdEntity(UUID movieId) {
+        return movieRepository.findByMovieId(movieId)
+                .orElseThrow(() -> new NotFoundException("Movie not found"));
+    }
+
     public MovieDto createMovie(MovieRequest movieRequest) {
         Movie movie = modelMapper.map(movieRequest, Movie.class);
         if (movieRequest.getMovieImages() != null) {
@@ -41,12 +52,6 @@ public class MovieService {
         }
         Movie savedMovie = movieRepository.save(movie);
         return modelMapper.map(savedMovie, MovieDto.class);
-    }
-
-    public MovieDto getMovieById(UUID movieId) {
-        Movie movie = movieRepository.findByMovieId(movieId)
-                .orElseThrow(() -> new NotFoundException("Movie not found"));
-        return modelMapper.map(movie, MovieDto.class);
     }
 
     public MovieDto updateMovie(UUID movieId, MovieRequest movieRequest) {
